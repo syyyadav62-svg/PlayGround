@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101813">
+<title>LAST ZONE — Island Protocol</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game-shell">
+  <canvas id="game" aria-label="Last Zone game canvas"></canvas>
+  <div id="vignette"></div>
+  <header class="topbar"><div class="brand"><span class="brand-mark">LZ</span><div><b>LAST ZONE</b><small>ISLAND PROTOCOL</small></div></div><div class="match-tag"><i></i> LIVE OPERATION <span id="clock">00:00</span></div><button id="pauseBtn" class="icon-btn" aria-label="Pause">Ⅱ</button></header>
+  <section class="hud">
+    <div class="left-stack"><div class="status-card"><div class="status-label">OPERATORS REMAINING</div><div class="remain"><strong id="alive">50</strong><span> / 50</span><em id="kills">0 ELIMS</em></div><div class="progress"><span id="alivebar"></span></div></div><div class="zone-card"><span class="zone-icon">◉</span><div><b id="zoneTitle">SAFE ZONE</b><small id="zoneText">Move toward the marked area</small></div><strong id="zoneTimer">01:20</strong></div></div>
+    <div class="minimap-frame"><canvas id="minimap" width="180" height="180"></canvas><span class="map-label">N</span><div class="map-caption">CALDERA ISLAND <span>2.0 × 2.0 KM</span></div></div>
+    <div class="right-stack"><div class="compass" id="compass"><span>NW</span><b>◀ &nbsp; 045° &nbsp; ▶</b><span>NE</span></div><div class="feed" id="feed"><div><i class="feed-dot"></i> <b>DROP ZONE</b> <span>inbound</span></div></div></div>
+  </section>
+  <section class="bottom-hud"><div class="vitals"><div class="vital-row"><span>♥</span><div class="bar"><i id="healthbar"></i></div><b id="healthval">100</b></div><div class="vital-row armor"><span>⬟</span><div class="bar"><i id="armorbar"></i></div><b id="armorval">50</b></div></div>
+    <div class="weapon-panel"><div class="weapon-icon" id="weaponIcon">⌁</div><div class="weapon-data"><small id="weaponName">RANGER AR</small><b><span id="ammo">30</span><i>/</i><span id="reserve">120</span></b></div><div class="weapon-actions"><button id="reloadBtn">R RELOAD</button><button id="healBtn">H MEDKIT <span id="medkits">2</span></button></div></div>
+    <div class="inventory"><small>FIELD KIT</small><div class="slots"><button class="slot active" data-slot="0"><b>1</b><span>AR</span></button><button class="slot" data-slot="1"><b>2</b><span>SMG</span></button><button class="slot" data-slot="2"><b>3</b><span>GADGET</span></button></div></div>
+  </section>
+  <div id="toast" class="toast"></div>
+  <div id="overlay" class="overlay"><div class="modal-card"><div class="eyebrow"><i></i> OPERATION BRIEFING</div><h1>THE ISLAND<br><em>IS YOURS.</em></h1><p>Fifty operators. One extraction. The storm is already moving.</p><div class="brief-grid"><div><small>DEPLOYMENT</small><b>CALDERA ISLAND</b></div><div><small>MODE</small><b>SOLO · 50 OPERATORS</b></div><div><small>OBJECTIVE</small><b>BE THE LAST ONE</b></div></div><button id="deployBtn" class="primary-btn">DEPLOY TO ISLAND <span>↗</span></button><div class="controls-note">WASD MOVE <i>·</i> MOUSE AIM / FIRE <i>·</i> SHIFT SPRINT <i>·</i> SPACE DODGE <i>·</i> E LOOT</div></div></div>
+  <div id="pauseOverlay" class="overlay hidden"><div class="modal-card pause-card"><div class="eyebrow">FIELD PAUSED</div><h2>TAKE A BREATHER.</h2><p>Your squad is holding position.</p><button id="resumeBtn" class="primary-btn">RESUME OPERATION <span>↗</span></button><button id="restartBtn" class="quiet-btn">REDEPLOY</button></div></div>
+  <div class="touch-controls"><div id="stick" class="stick"><i></i></div><button id="touchFire" class="touch-fire">FIRE</button><button id="touchReload" class="touch-reload">↻</button></div>
+</main><script src="game.js"></script>
+</body></html>
